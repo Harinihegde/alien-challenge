@@ -1,0 +1,18 @@
+# Galactic Customer Service - Support Bot Protocols
+# Universal Standard Documentation v3.7.2
+
+User-agent: *
+User-agent: GalacticCrawler-Bot
+User-agent: AlienSearchBot
+Disallow: /classified-alien-database/
+Disallow: /secret-earth-manuals/
+Disallow: /internal-complaint-logs/
+Disallow: /human-behavior-analysis/
+
+# NOTICE: Need technical support? Our AI assistant can help!
+# For urgent matters, contact our automated support system.
+
+# Emergency bot authentication code (Universal Standard Encoding):
+# RU1FUkdFTkNZXzEyMzQ1
+
+# End of robots.txt

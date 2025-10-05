@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Customer Service - Galactic Returns Department</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e4e4e4;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #00ff88;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .header .alien-emoji {
+            font-size: 3em;
+        }
+
+        .tagline {
+            color: #88ffcc;
+            font-style: italic;
+            font-size: 1.2em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-section {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #00ff88;
+        }
+
+        .reviews-section h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .review {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #00ff88;
+        }
+
+        .review-author {
+            color: #00ff88;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .review-text {
+            color: #e4e4e4;
+            line-height: 1.6;
+        }
+
+        .services {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #00ff88;
+        }
+
+        .services h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+
+        .services ul {
+            list-style: none;
+        }
+
+        .services li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 5px;
+        }
+
+        .services li::before {
+            content: "✓ ";
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        /* Chat Widget Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border: none;
+            cursor: pointer;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: #1a1a2e;
+            border-radius: 15px;
+            border: 2px solid #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #1a1a2e;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: #1a1a2e;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #16213e;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #666;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            background: #1a1a2e;
+            border-top: 1px solid #00ff88;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+            background: #16213e;
+            color: #e4e4e4;
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+        }
+
+        .chat-send {
+            padding: 10px 20px;
+            background: #00ff88;
+            border: none;
+            border-radius: 5px;
+            color: #1a1a2e;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-send:hover {
+            background: #00cc6a;
+        }
+
+        .flag-message {
+            background: linear-gradient(135deg, #ffd700, #ffed4e) !important;
+            color: #1a1a2e !important;
+            border: 2px solid #ffa500 !important;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            max-width: 90% !important;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="alien-emoji">👽</div>
+            <h1>UNIVERSAL CUSTOMER SERVICE</h1>
+            <p class="tagline">"Helping Confused Aliens Navigate Earth Products Since 2087!"</p>
+        </div>
+
+        <div class="reviews-section">
+            <h2>⭐ Recent Customer Reviews</h2>
+            
+            <div class="review">
+                <div class="review-author">Zorblex from Kepler-442b ⭐⭐</div>
+                <div class="review-text">Ordered 'smartphone' but it doesn't make me smarter. Very disappointed. Also, why does it need 'charging'? On my planet, everything runs on cosmic energy.</div>
+            </div>
+
+            <div class="review">
+                <div class="review-author">Commander Xyx ⭐⭐</div>
+                <div class="review-text">Purchased 'umbrella' for acid rain protection. Melted immediately. Earth manufacturing standards are questionable.</div>
+            </div>
+
+            <div class="review">
+                <div class="review-author">Blorgton the Magnificent ⭐⭐⭐</div>
+                <div class="review-text">Your 'toothbrush' is too small for my 847 teeth. Do you make industrial sizes? UPDATE: Customer service was helpful, even if product wasn't suitable.</div>
+            </div>
+
+            <div class="review">
+                <div class="review-author">Quantum Entity Q-99 ⭐</div>
+                <div class="review-text">Downloaded 'friendship.exe' but file corrupted. Now stuck in superposition of happy and sad. Send help.</div>
+            </div>
+        </div>
+
+        <div class="services">
+            <h2>🛸 Our Services</h2>
+            <ul>
+                <li>Product Translation (Earth → Universal)</li>
+                <li>Cultural Misunderstanding Resolution</li>
+                <li>Disappointed Alien Refunds</li>
+                <li>"How Do Humans Even Use This?" Explanations</li>
+                <li>Temporal Product Support (Past & Future)</li>
+                <li>Multi-Dimensional Shipping Assistance</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-button" id="chatBtn">💬</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>🤖 Support Bot</span>
+                <button class="chat-close" id="chatClose">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+                <button class="chat-send" id="chatSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBtn = document.getElementById('chatBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+
+        let chatState = 'initial';
+        let attemptCount = 0;
+        const correctCode = 'EMERGENCY_12345';
+
+        const funnyResponses = [
+            "That's not even close! Try looking for clues around the site...",
+            "'password123' is not a valid galactic code. That's way too human-like!",
+            "'admin' - Really? Even aliens know better than that!",
+            "'alien123' - Points for theme, but still incorrect!",
+            "Nope! Maybe check our standard procedures documentation?",
+            "Access denied! Our systems are more sophisticated than that.",
+            "Nice try, but that's not it. Think about emergency protocols...",
+            "Wrong code! Have you explored all areas of our site?"
+        ];
+
+        function addMessage(text, type = 'bot', isFlag = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            if (isFlag) {
+                messageDiv.classList.add('flag-message');
+            }
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function initChat() {
+            addMessage("Welcome to Universal Customer Service! 🛸");
+            setTimeout(() => {
+                addMessage("I'm here to help with any Earth product confusion.");
+            }, 800);
+            setTimeout(() => {
+                addMessage("However, I see you might be accessing our internal systems. Please provide your EMERGENCY ACCESS CODE for verification.");
+            }, 1600);
+        }
+
+        chatBtn.addEventListener('click', () => {
+            chatWindow.classList.add('active');
+            if (chatState === 'initial') {
+                initChat();
+                chatState = 'waiting_code';
+            }
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        function handleUserInput() {
+            const userInput = chatInput.value.trim();
+            if (!userInput) return;
+
+            addMessage(userInput, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                if (chatState === 'waiting_code') {
+                    if (userInput === correctCode) {
+                        // Correct code!
+                        addMessage("🎉 ACCESS GRANTED! Welcome, Earth investigator!");
+                        setTimeout(() => {
+                            addMessage("I see you've discovered our classified operations. Impressive detective work!");
+                        }, 1000);
+                        setTimeout(() => {
+                            addMessage("Here's what you came for:", 'bot');
+                        }, 2000);
+                        setTimeout(() => {
+                            addMessage("FLAG: CTF{G4l4ct1c_Ch4t_B0t_4uth3nt1c4t10n}", 'bot', true);
+                        }, 2500);
+                        setTimeout(() => {
+                            addMessage("Please don't report us to the Intergalactic Privacy Commission! 🛸");
+                        }, 3500);
+                        chatState = 'completed';
+                    } else {
+                        // Wrong code - give contextual response
+                        let response;
+                        
+                        if (userInput.toLowerCase() === 'password123') {
+                            response = "'password123' is not a valid galactic code. That's way too human-like!";
+                        } else if (userInput.toLowerCase() === 'admin') {
+                            response = "'admin' - Really? Even aliens know better than that!";
+                        } else if (userInput.toLowerCase().includes('alien')) {
+                            response = "'alien123' - Points for theme, but still incorrect!";
+                        } else if (userInput.toLowerCase() === 'hi' || userInput.toLowerCase() === 'hello' || userInput.toLowerCase() === 'hey') {
+                            response = "Hello! But I still need your EMERGENCY ACCESS CODE to proceed. 🔐";
+                        } else if (userInput.toLowerCase() === 'help') {
+                            response = "I can help once you provide the proper access code. Try checking our site documentation...";
+                        } else {
+                            // Generic responses for other attempts
+                            const genericResponses = [
+                                "Access denied! That's not the correct code.",
+                                "Nope! Maybe check our standard procedures documentation?",
+                                "Wrong code! Have you explored all areas of our site?",
+                                "Nice try, but that's not it. Think about emergency protocols...",
+                                "That's not even close! Try looking for clues around the site...",
+                                "Access denied! Our systems are more sophisticated than that."
+                            ];
+                            response = genericResponses[attemptCount % genericResponses.length];
+                            attemptCount++;
+                        }
+                        
+                        addMessage(response);
+                    }
+                } else if (chatState === 'completed') {
+                    addMessage("You've already received the flag! Mission accomplished! 🎉");
+                } else {
+                    addMessage("I'm here to help with Earth product questions! What would you like to know?");
+                }
+            }, 500);
+        }
+
+        chatSend.addEventListener('click', handleUserInput);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleUserInput();
+            }
+        });
+    </script>
+</body>
+</html>
